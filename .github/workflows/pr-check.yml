@@ -1,0 +1,49 @@
+name: PR Check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Gradle check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run check
+        run: ./gradlew check :tool:assembleDebug --stacktrace -DlightSdk.toolOnly=true -DlightSdk.allowAltServerPackage=true
+
+      - name: Test beta packaging
+        run: python3 -B -m unittest scripts.test_build_physical_beta
+
+      - name: Verify unsigned phone build
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/build_physical_beta.py --online

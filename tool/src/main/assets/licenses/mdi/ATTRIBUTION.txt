@@ -1,0 +1,19 @@
+Material Design Icons by Pictogrammers and contributors
+Source: https://github.com/Templarian/MaterialDesign
+Pinned upstream revision: 2424e748e0cc63ab7b9c095a099b9fe239b737c0
+Icon license: see LICENSE-Pictogrammers.txt and LICENSE-Apache-2.0.txt.
+
+The following original upstream SVG paths have been converted into Android vector drawable resources (24 x 24 viewport; no geometry changes):
+  ic_activity_running.xml: svg/run.svg
+  ic_activity_walking.xml: svg/walk.svg
+  ic_activity_hiking.xml: svg/hiking.svg
+  ic_activity_cycling.xml: svg/bike.svg
+  ic_activity_swimming.xml: svg/swim.svg
+  ic_activity_strength.xml: svg/dumbbell.svg
+  ic_activity_yoga.xml: svg/yoga.svg
+  ic_activity_meditation.xml: svg/meditation.svg
+  ic_activity_skating.xml: svg/roller-skate.svg
+  ic_activity_hiit.xml: svg/lightning-bolt.svg
+  ic_activity_other.xml: svg/human-handsup.svg
+
+ic_activity_pilates.xml is an original SOMA teaser-pose drawing, not an upstream MDI icon.
