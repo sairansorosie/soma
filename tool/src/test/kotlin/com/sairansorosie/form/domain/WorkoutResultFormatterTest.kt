@@ -38,6 +38,18 @@ class WorkoutResultFormatterTest {
         }
     }
 
+    @Test fun speedRoundsHalfUpAtAnExactDecimalBoundary() {
+        // 16.90 km in 40 minutes is exactly 25.35 km/h.
+        val ride = WorkoutResults(durationSeconds = 2400,
+            distanceMillimeters = StepDistanceUnit.KILOMETERS.millimeters(16, 90),
+            distanceUnit = StepDistanceUnit.KILOMETERS)
+        for (activity in listOf(ActivityType.CYCLING, ActivityType.SKATING)) {
+            assertEquals("25.4 km/h", WorkoutResultFormatter.average(ride, activity, imperial)?.value)
+            val shorter = ride.copy(distanceMillimeters = StepDistanceUnit.KILOMETERS.millimeters(16, 89))
+            assertEquals("25.3 km/h", WorkoutResultFormatter.average(shorter, activity, imperial)?.value)
+        }
+    }
+
     @Test fun swimmingUsesHundredUnitPace() {
         val swim = WorkoutResults(durationSeconds = 600, distanceMillimeters = 457200)
         assertEquals("2:00 /100 yd", WorkoutResultFormatter.average(swim, ActivityType.SWIMMING, imperial)?.value)

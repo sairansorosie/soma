@@ -50,8 +50,10 @@ internal object WorkoutResultFormatter {
                 ResultMetric("Avg. pace", pace(seconds * (if (imperial) 91440.0 else 100000.0) / mm,
                     if (imperial) "100 yd" else "100 m"))
             ActivityType.CYCLING, ActivityType.SKATING -> {
-                val speed = BigDecimal.valueOf(mm / landUnit * 3600.0 / seconds)
-                    .setScale(1, RoundingMode.HALF_UP)
+                // Round once, so an exact half tenth cannot drift below the boundary.
+                val speed = BigDecimal.valueOf(mm).multiply(BigDecimal.valueOf(3600L))
+                    .divide(BigDecimal.valueOf(landUnit).multiply(BigDecimal.valueOf(seconds)),
+                        1, RoundingMode.HALF_UP)
                 val unit = if (imperial) "mph" else "km/h"
                 ResultMetric("Avg. speed", if (speed.signum() == 0) "<0.1 $unit" else "${speed.toPlainString()} $unit")
             }
